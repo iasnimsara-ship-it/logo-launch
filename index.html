@@ -1,225 +1,218 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Big Reveal</title>
+<title>THE SECRET | Coming Soon</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  background: #050914;
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  text-align: center;
+    background: #050505;
+    color: #f5d27a;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
 }
 
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(35,120,255,.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(35,120,255,.07) 1px, transparent 1px);
-  background-size: 35px 35px;
-  mask-image: linear-gradient(to bottom, black, transparent);
-  pointer-events: none;
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(218,165,32,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(218,165,32,.055) 1px, transparent 1px);
+    background-size: 45px 45px;
+    pointer-events: none;
 }
 
 .glow {
-  position: fixed;
-  width: 280px;
-  height: 280px;
-  background: #075bff;
-  filter: blur(150px);
-  opacity: .25;
-  pointer-events: none;
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #b8860b;
+    filter: blur(180px);
+    opacity: .12;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
 }
 
 .container {
-  position: relative;
-  z-index: 2;
-  width: 92%;
-  max-width: 600px;
-  padding: 25px 15px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    z-index: 1;
 }
 
-.status {
-  color: #42a5ff;
-  font-size: 11px;
-  letter-spacing: 4px;
-  margin-bottom: 35px;
+.top-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #b99a54;
+    margin-bottom: 30px;
 }
 
-.dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  background: #39ff9b;
-  border-radius: 50%;
-  margin-right: 8px;
-  box-shadow: 0 0 12px #39ff9b;
+.line {
+    width: 65px;
+    height: 2px;
+    background: #d4af37;
+    margin: 20px auto;
+    box-shadow: 0 0 15px #d4af37;
 }
 
 h1 {
-  font-size: clamp(27px, 7vw, 45px);
-  letter-spacing: 2px;
-  line-height: 1.3;
-  margin-bottom: 15px;
-}
-
-.blue {
-  color: #46a5ff;
-  text-shadow: 0 0 25px #167cff;
+    font-size: clamp(32px, 7vw, 65px);
+    letter-spacing: 7px;
+    color: #f7df9b;
+    text-shadow: 0 0 25px rgba(212,175,55,.25);
 }
 
 .subtitle {
-  color: #8296b5;
-  font-size: 12px;
-  letter-spacing: 2px;
-  line-height: 2;
+    color: #a99a78;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-top: 15px;
 }
 
 .countdown {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin: 45px 0 25px;
+    display: flex;
+    gap: 14px;
+    margin-top: 45px;
 }
 
 .time-box {
-  width: 100px;
-  padding: 20px 5px;
-  background: rgba(20,45,85,.55);
-  border: 1px solid rgba(55,145,255,.45);
-  border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0,90,255,.12);
+    width: 85px;
+    padding: 18px 8px;
+    border: 1px solid rgba(212,175,55,.45);
+    background: rgba(212,175,55,.055);
+    box-shadow: 0 0 20px rgba(212,175,55,.06);
 }
 
 .time-box span {
-  display: block;
-  font-size: clamp(28px, 8vw, 38px);
-  font-weight: bold;
-  color: white;
-  font-variant-numeric: tabular-nums;
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: #f5d27a;
 }
 
 .time-box small {
-  color: #76baff;
-  font-size: 9px;
-  letter-spacing: 2px;
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a99a78;
+    margin-top: 8px;
 }
 
-.message {
-  color: #4baaff;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 30px;
+.status {
+    margin-top: 40px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #d4af37;
 }
 
-.sound-btn {
-  margin-top: 28px;
-  padding: 12px 20px;
-  background: transparent;
-  color: #80bdff;
-  border: 1px solid #2768a9;
-  border-radius: 5px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  cursor: pointer;
+.dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d4af37;
+    margin-right: 9px;
+    box-shadow: 0 0 12px #d4af37;
+    animation: pulse 1.5s infinite;
+}
+
+button {
+    margin-top: 28px;
+    padding: 12px 22px;
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #9e7b27;
+    letter-spacing: 2px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: rgba(212,175,55,.12);
 }
 
 .footer {
-  margin-top: 45px;
-  color: #526581;
-  font-size: 9px;
-  letter-spacing: 2px;
+    position: absolute;
+    bottom: 25px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #71664e;
 }
-
-/* REVEAL */
 
 #reveal {
-  display: none;
-  animation: revealIn 2s ease forwards;
+    display: none;
+    animation: reveal 2s ease forwards;
 }
 
-#reveal h1 {
-  font-size: clamp(28px, 7vw, 48px);
+.logo {
+    width: min(300px, 75vw);
+    max-height: 230px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px rgba(212,175,55,.3));
+    animation: logoGlow 3s infinite alternate;
 }
 
-.logo-placeholder {
-  margin: 35px auto;
-  padding: 35px 15px;
-  max-width: 420px;
-  min-height: 130px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #399cff;
-  border-radius: 12px;
-  background: rgba(10,40,85,.55);
-  box-shadow: 0 0 35px rgba(30,130,255,.3);
+.reveal-title {
+    margin-top: 30px;
+    font-size: clamp(30px, 7vw, 55px);
+    letter-spacing: 6px;
+    color: #f7df9b;
 }
 
-.logo-placeholder h2 {
-  font-size: clamp(25px, 7vw, 38px);
-  color: white;
-  letter-spacing: 5px;
-  text-shadow: 0 0 20px #168bff;
+.reveal-sub {
+    margin-top: 15px;
+    color: #b99a54;
+    font-size: 11px;
+    letter-spacing: 4px;
 }
 
-.reveal-text {
-  color: #48aaff;
-  font-size: 13px;
-  letter-spacing: 3px;
-  line-height: 2;
+@keyframes pulse {
+    50% { opacity: .3; }
 }
 
-#reveal .sub-reveal {
-  color: #e0bd68;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 20px;
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+        filter: blur(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
 }
 
-@keyframes revealIn {
-  from {
-    opacity: 0;
-    transform: scale(.8);
-    filter: blur(15px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-    filter: blur(0);
-  }
+@keyframes logoGlow {
+    from {
+        filter: drop-shadow(0 0 12px rgba(212,175,55,.15));
+    }
+    to {
+        filter: drop-shadow(0 0 35px rgba(212,175,55,.55));
+    }
 }
 
-.glitch {
-  animation: glitch .4s ease 2;
-}
-
-@keyframes glitch {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  50% { transform: translateX(5px); }
-  75% { transform: translateX(-3px); }
-}
-
-@media(max-width:380px) {
-  .countdown { gap: 6px; }
-  .time-box { padding: 15px 2px; }
+@media(max-width: 420px) {
+    .countdown { gap: 6px; }
+    .time-box { width: 72px; padding: 15px 5px; }
+    .time-box span { font-size: 26px; }
+    h1 { letter-spacing: 4px; }
 }
 </style>
 </head>
@@ -230,215 +223,170 @@ h1 {
 
 <div class="container">
 
-  <div id="waiting">
+    <div id="waiting">
+        <div class="top-label">A NEW IDENTITY IS COMING</div>
 
-    <div class="status">
-      <span class="dot"></span>
-      SYSTEM ONLINE
+        <h1>THE SECRET</h1>
+
+        <div class="line"></div>
+
+        <div class="subtitle">
+            SOMETHING EXTRAORDINARY IS ON ITS WAY
+        </div>
+
+        <div class="countdown">
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="dot"></span>
+            WAITING FOR ACTIVATION
+        </div>
+
+        <button id="soundButton" onclick="enableSound()">
+            ENABLE SOUND
+        </button>
     </div>
 
-    <h1>
-      A NEW IDENTITY<br>
-      <span class="blue">IS COMING.</span>
-    </h1>
+    <div id="reveal">
+        <div class="top-label">THE WAIT IS OVER</div>
 
-    <p class="subtitle">
-      SOMETHING BIG IS ABOUT TO HAPPEN.<br>
-      PREPARE FOR THE REVEAL.
-    </p>
+        <div class="line"></div>
 
-    <div class="countdown">
+        <img
+            src="logo%2026.png"
+            alt="Official Logo"
+            class="logo"
+            onerror="this.style.display='none'; document.getElementById('logoError').style.display='block';"
+        >
 
-      <div class="time-box">
-        <span id="hours">00</span>
-        <small>HOURS</small>
-      </div>
+        <div id="logoError" style="display:none;color:#d4af37;margin-top:20px;">
+            Logo image could not be loaded.
+        </div>
 
-      <div class="time-box">
-        <span id="minutes">00</span>
-        <small>MINUTES</small>
-      </div>
+        <h2 class="reveal-title">THE FUTURE STARTS NOW</h2>
 
-      <div class="time-box">
-        <span id="seconds">00</span>
-        <small>SECONDS</small>
-      </div>
-
+        <div class="reveal-sub">
+            A NEW CHAPTER BEGINS
+        </div>
     </div>
-
-    <div class="message">
-      INITIALIZING NEW IDENTITY...
-    </div>
-
-    <button class="sound-btn" id="soundBtn">
-      🔊 ENABLE SOUND
-    </button>
 
     <div class="footer">
-      CLASSIFIED PROJECT // 2026
+        A SECRET IS ABOUT TO BE REVEALED
     </div>
-
-  </div>
-
-
-  <div id="reveal">
-
-    <div class="status">
-      <span class="dot"></span>
-      SYSTEM UNLOCKED
-    </div>
-
-    <h1 class="glitch">
-      THE WAIT IS OVER.
-    </h1>
-
-    <div class="logo-placeholder">
-      <img src="logo 26.png"
-     alt="Our Logo"
-     style="max-width:100%;
-     max-height:220px;
-     object-fit:contain;">
-    </div>
-
-    <div class="reveal-text">
-      THE FUTURE STARTS NOW.
-    </div>
-
-    <div class="sub-reveal">
-      A NEW IDENTITY. A NEW BEGINNING.
-    </div>
-
-  </div>
 
 </div>
 
-
 <script>
-
-// OFFICIAL LAUNCH TIME
-// Sri Lanka Time: November 29, 2026 - 9:00 AM
-
-const launchDate = new Date(
-  "2026-11-29T09:00:00+05:30"
-).getTime();
-
-const waiting = document.getElementById("waiting");
-const reveal = document.getElementById("reveal");
+const launchDate = new Date("2026-11-29T09:00:00+05:30");
 
 let soundEnabled = false;
-let audioContext = null;
-let alreadyRevealed = false;
+let hasRevealed = false;
 
-
-// ENABLE SOUND
-
-document.getElementById("soundBtn").addEventListener("click", async function() {
-
-  try {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-
-    await audioContext.resume();
-
+function enableSound() {
     soundEnabled = true;
-    this.textContent = "✓ SOUND ENABLED";
-    this.style.color = "#39ff9b";
 
-  } catch(e) {
-    this.textContent = "SOUND UNAVAILABLE";
-  }
-
-});
-
-
-// CINEMATIC SOUND EFFECT
+    const button = document.getElementById("soundButton");
+    button.innerText = "SOUND ENABLED";
+    button.style.borderColor = "#d4af37";
+}
 
 function playRevealSound() {
+    if (!soundEnabled) return;
 
-  if (!soundEnabled || !audioContext) return;
+    try {
+        const AudioContext =
+            window.AudioContext || window.webkitAudioContext;
 
-  const notes = [220, 330, 440, 660, 880];
+        const audio = new AudioContext();
 
-  notes.forEach((frequency, index) => {
+        [440, 554, 659, 880].forEach((frequency, index) => {
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
 
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
+            oscillator.type = "sine";
+            oscillator.frequency.value = frequency;
 
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
+            gain.gain.setValueAtTime(
+                0.0001,
+                audio.currentTime + index * 0.25
+            );
 
-    gain.gain.setValueAtTime(0.0001, audioContext.currentTime + index * 0.2);
+            gain.gain.exponentialRampToValueAtTime(
+                0.15,
+                audio.currentTime + index * 0.25 + 0.05
+            );
 
-    gain.gain.exponentialRampToValueAtTime(
-      0.15,
-      audioContext.currentTime + index * 0.2 + 0.08
-    );
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                audio.currentTime + index * 0.25 + 0.7
+            );
 
-    gain.gain.exponentialRampToValueAtTime(
-      0.0001,
-      audioContext.currentTime + index * 0.2 + 0.7
-    );
+            oscillator.connect(gain);
+            gain.connect(audio.destination);
 
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start(audioContext.currentTime + index * 0.2);
-    oscillator.stop(audioContext.currentTime + index * 0.2 + 0.8);
-
-  });
-
+            oscillator.start(audio.currentTime + index * 0.25);
+            oscillator.stop(audio.currentTime + index * 0.25 + 0.75);
+        });
+    } catch (error) {
+        console.log("Audio unavailable");
+    }
 }
 
+function revealLogo() {
+    if (hasRevealed) return;
 
-// SHOW LOGO
+    hasRevealed = true;
 
-function showReveal() {
+    document.getElementById("waiting").style.display = "none";
+    document.getElementById("reveal").style.display = "block";
 
-  if (alreadyRevealed) return;
-
-  alreadyRevealed = true;
-
-  waiting.style.display = "none";
-  reveal.style.display = "block";
-
-  document.body.classList.add("glitch");
-
-  playRevealSound();
-
+    playRevealSound();
 }
-
-
-// COUNTDOWN
 
 function updateCountdown() {
+    const now = Date.now();
+    const distance = launchDate.getTime() - now;
 
-  const now = Date.now();
-  const distance = launchDate - now;
+    if (distance <= 0) {
+        revealLogo();
+        return;
+    }
 
-  if (distance <= 0) {
-    showReveal();
-    return;
-  }
+    document.getElementById("days").innerText =
+        String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, "0");
 
-  const hours = Math.floor(distance / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    document.getElementById("hours").innerText =
+        String(Math.floor((distance / (1000 * 60 * 60)) % 24)).padStart(2, "0");
 
-  document.getElementById("hours").textContent =
-    String(hours).padStart(2, "0");
+    document.getElementById("minutes").innerText =
+        String(Math.floor((distance / (1000 * 60)) % 60)).padStart(2, "0");
 
-  document.getElementById("minutes").textContent =
-    String(minutes).padStart(2, "0");
-
-  document.getElementById("seconds").textContent =
-    String(seconds).padStart(2, "0");
-
+    document.getElementById("seconds").innerText =
+        String(Math.floor((distance / 1000) % 60)).padStart(2, "0");
 }
 
 updateCountdown();
-
 setInterval(updateCountdown, 250);
-
 </script>
 
 </body>
-          </html>
+</html>
