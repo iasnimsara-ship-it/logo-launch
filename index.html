@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE SECRET | Amezing event</title>
+<title>AVENZ'26 | THRILO BANDA</title>
 
 <style>
 * {
@@ -51,8 +51,6 @@ body::before {
     pointer-events: none;
 }
 
-/* WAITING SCREEN */
-
 .container {
     min-height: 100vh;
     min-height: 100svh;
@@ -73,6 +71,13 @@ body::before {
     margin-bottom: 22px;
 }
 
+h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    letter-spacing: clamp(3px, 1vw, 8px);
+    color: #f7df9b;
+    text-shadow: 0 0 25px rgba(212,175,55,.25);
+}
+
 .line {
     width: 65px;
     height: 2px;
@@ -86,6 +91,20 @@ body::before {
     font-size: 13px;
     letter-spacing: 3px;
     margin-top: 20px;
+}
+
+.band-name {
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 13px;
+}
+
+.performing {
+    color: #a99a78;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 25px;
 }
 
 .countdown {
@@ -230,23 +249,14 @@ body.revealed #finalCountdown {
     display: none;
 }
 
-.reveal-content {
+.logo {
     position: relative;
     z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 15px;
-}
-
-.logo {
     display: block;
     width: min(90vw, 1000px);
     height: auto;
-    max-height: 65vh;
-    max-height: 65svh;
+    max-height: 78vh;
+    max-height: 78svh;
     object-fit: contain;
     filter: drop-shadow(0 0 35px rgba(212,175,55,.5));
     animation: logoReveal 2.5s ease forwards,
@@ -276,37 +286,6 @@ body.revealed #finalCountdown {
     }
     to {
         filter: drop-shadow(0 0 45px rgba(212,175,55,.65));
-    }
-}
-
-.reveal-event {
-    color: #f7df9b;
-    font-size: clamp(30px, 7vw, 65px);
-    font-weight: bold;
-    letter-spacing: 7px;
-    margin-top: 15px;
-    text-shadow: 0 0 25px rgba(212,175,55,.6);
-    animation: textReveal 2s 1s both;
-}
-
-.reveal-band {
-    color: #ffffff;
-    font-size: clamp(12px, 3vw, 20px);
-    letter-spacing: 5px;
-    margin-top: 15px;
-    animation: textReveal 2s 1.5s both;
-}
-
-@keyframes textReveal {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-        filter: blur(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
     }
 }
 
@@ -344,15 +323,19 @@ body.revealed #finalCountdown {
     0% {
         transform: translate3d(0, -20vh, 0) rotate(0deg);
     }
+
     25% {
         transform: translate3d(var(--drift), 15vh, 0) rotate(180deg);
     }
+
     50% {
         transform: translate3d(calc(var(--drift) * -0.5), 50vh, 0) rotate(360deg);
     }
+
     75% {
         transform: translate3d(var(--drift), 85vh, 0) rotate(540deg);
     }
+
     100% {
         transform: translate3d(0, 125vh, 0) rotate(720deg);
     }
@@ -378,6 +361,10 @@ body.revealed #finalCountdown {
         font-size: 11px;
     }
 
+    .band-name {
+        font-size: 10px;
+    }
+
     .countdown {
         margin-top: 28px;
     }
@@ -392,15 +379,7 @@ body.revealed #finalCountdown {
 
     .logo {
         width: 94vw;
-        max-height: 55svh;
-    }
-
-    .reveal-event {
-        letter-spacing: 4px;
-    }
-
-    .reveal-band {
-        letter-spacing: 3px;
+        max-height: 75svh;
     }
 }
 </style>
@@ -418,10 +397,20 @@ body.revealed #finalCountdown {
             A NEW EXPERIENCE IS COMING
         </div>
 
+        <h1>AVENZ'26</h1>
+
         <div class="line"></div>
 
         <div class="event-date">
             21 DECEMBER 2026
+        </div>
+
+        <div class="performing">
+            LIVE PERFORMANCE BY
+        </div>
+
+        <div class="band-name">
+            THRILO BANDA
         </div>
 
         <div class="countdown">
@@ -437,7 +426,7 @@ body.revealed #finalCountdown {
             </div>
 
             <div class="time-box">
-                <span id="minutes">00</span>
+                <span id="minutes">01</span>
                 <small>MINUTES</small>
             </div>
 
@@ -458,14 +447,14 @@ body.revealed #finalCountdown {
         </button>
 
         <div class="footer">
-            A NEW CHAPTER BEGINS
+            AVENZ'26 | THRILO BANDA
         </div>
 
     </div>
 
 </div>
 
-<!-- FINAL COUNTDOWN -->
+<!-- FINAL 10 SECOND COUNTDOWN -->
 
 <div id="finalCountdown">
     <div class="final-number" id="finalNumber">10</div>
@@ -477,149 +466,81 @@ body.revealed #finalCountdown {
 
     <div id="ribbons"></div>
 
-    <div class="reveal-content">
-
-        <img
-            src="logo%2026.png"
-            alt="Official Logo"
-            class="logo"
-        >
-
-        <div class="reveal-event">
-            AVENZ'26
-        </div>
-
-        <div class="reveal-band">
-            THRILO BANDA
-        </div>
-
-    </div>
+    <img
+        src="logo%2026.png"
+        alt="Official Logo"
+        class="logo"
+    >
 
 </div>
 
 <script>
 
-/* VARIABLES */
-
 let soundEnabled = false;
 let hasRevealed = false;
 let zeroTimerStarted = false;
-let lastPlayedSecond = -1;
-let audioContext = null;
 
-/* LAUNCH TIME - SRI LANKA TIME */
+/* TEST COUNTDOWN: 60 SECONDS */
 
-const launchTime =
-    const TEST_DURATION = 60;
-
+const TEST_DURATION = 60;
 const launchTime = Date.now() + TEST_DURATION * 1000;
 
-/* ENABLE SOUND */
-
 function enableSound() {
-
-    const AudioEngine =
-        window.AudioContext || window.webkitAudioContext;
-
-    if (!AudioEngine) {
-        alert("Audio is not supported on this browser.");
-        return;
-    }
-
-    if (!audioContext) {
-        audioContext = new AudioEngine();
-    }
-
-    audioContext.resume();
-
     soundEnabled = true;
 
-    document.getElementById("soundButton").innerText =
-        "SOUND ENABLED";
+    const button = document.getElementById("soundButton");
+    button.innerText = "SOUND ENABLED";
 }
 
-/* DIGITAL COUNTDOWN SOUND */
-
-function playCountdownSound(number) {
-
-    if (!soundEnabled || !audioContext) return;
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = "square";
-
-    oscillator.frequency.value =
-        number === 1 ? 1250 : 850;
-
-    gain.gain.setValueAtTime(
-        0.0001,
-        audioContext.currentTime
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.12,
-        audioContext.currentTime + 0.015
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        audioContext.currentTime + 0.18
-    );
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.2);
-}
-
-/* CINEMATIC LOGO REVEAL SOUND */
+/* REVEAL SOUND */
 
 function playRevealSound() {
 
-    if (!soundEnabled || !audioContext) return;
+    if (!soundEnabled) return;
 
-    const now = audioContext.currentTime;
+    try {
+        const AudioContext =
+            window.AudioContext || window.webkitAudioContext;
 
-    const notes = [
-        { frequency: 110, time: 0, duration: 1.5, volume: 0.22 },
-        { frequency: 220, time: 0.1, duration: 1.2, volume: 0.12 },
-        { frequency: 440, time: 0.25, duration: 1.5, volume: 0.10 },
-        { frequency: 660, time: 0.45, duration: 1.4, volume: 0.08 },
-        { frequency: 880, time: 0.7, duration: 1.2, volume: 0.06 }
-    ];
+        const audio = new AudioContext();
 
-    notes.forEach(note => {
+        [440, 554, 659, 880].forEach((frequency, index) => {
 
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
 
-        oscillator.type = "sine";
-        oscillator.frequency.value = note.frequency;
+            oscillator.type = "sine";
+            oscillator.frequency.value = frequency;
 
-        gain.gain.setValueAtTime(
-            0.0001,
-            now + note.time
-        );
+            gain.gain.setValueAtTime(
+                0.0001,
+                audio.currentTime + index * 0.25
+            );
 
-        gain.gain.exponentialRampToValueAtTime(
-            note.volume,
-            now + note.time + 0.12
-        );
+            gain.gain.exponentialRampToValueAtTime(
+                0.15,
+                audio.currentTime + index * 0.25 + 0.05
+            );
 
-        gain.gain.exponentialRampToValueAtTime(
-            0.0001,
-            now + note.time + note.duration
-        );
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                audio.currentTime + index * 0.25 + 0.7
+            );
 
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
+            oscillator.connect(gain);
+            gain.connect(audio.destination);
 
-        oscillator.start(now + note.time);
-        oscillator.stop(now + note.time + note.duration);
+            oscillator.start(audio.currentTime + index * 0.25);
 
-    });
+            oscillator.stop(
+                audio.currentTime + index * 0.25 + 0.75
+            );
+
+        });
+
+    } catch (error) {
+        console.log("Audio unavailable");
+    }
 }
 
 /* CREATE GOLDEN RIBBONS */
@@ -695,25 +616,12 @@ function updateCountdown() {
 
         document.body.classList.add("final-countdown");
 
-        const currentNumber = Math.max(0, remaining);
-
         document.getElementById("finalNumber").innerText =
-            currentNumber;
-
-        if (
-            currentNumber !== lastPlayedSecond &&
-            currentNumber <= 10 &&
-            currentNumber > 0
-        ) {
-            lastPlayedSecond = currentNumber;
-            playCountdownSound(currentNumber);
-        }
+            Math.max(0, remaining);
 
         if (remaining <= 0 && !zeroTimerStarted) {
 
             zeroTimerStarted = true;
-
-            lastPlayedSecond = 0;
 
             setTimeout(revealLogo, 900);
         }
@@ -723,9 +631,7 @@ function updateCountdown() {
 
     /* NORMAL COUNTDOWN */
 
-    const days = Math.floor(
-        distance / (1000 * 60 * 60 * 24)
-    );
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
 
     const hours = Math.floor(
         (distance / (1000 * 60 * 60)) % 24
@@ -751,8 +657,6 @@ function updateCountdown() {
     document.getElementById("seconds").innerText =
         String(seconds).padStart(2, "0");
 }
-
-/* START */
 
 updateCountdown();
 
