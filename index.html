@@ -523,10 +523,7 @@ let zeroTimerStarted = false;
 let lastPlayedSecond = -1;
 let audioContext = null;
 
-/* LAUNCH TIME - SRI LANKA TIME */
-
-const launchTime =
-    new Date("2026-11-29T11:00:00+05:30").getTime();
+const launchTime = Date.now() + (5 * 60 * 1000);
 
 /* ENABLE SOUND */
 
