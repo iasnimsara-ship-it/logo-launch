@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE SECRET | Coming Soon</title>
+<title>AVENZ'26 | THRILO BANDA</title>
 
 <style>
 * {
@@ -13,7 +13,8 @@
     box-sizing: border-box;
 }
 
-html {
+html, body {
+    width: 100%;
     min-height: 100%;
 }
 
@@ -23,8 +24,7 @@ body {
     font-family: Arial, sans-serif;
     min-height: 100vh;
     min-height: 100svh;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
 }
 
 body::before {
@@ -32,10 +32,11 @@ body::before {
     position: fixed;
     inset: 0;
     background-image:
-      linear-gradient(rgba(218,165,32,.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(218,165,32,.055) 1px, transparent 1px);
+      linear-gradient(rgba(218,165,32,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(218,165,32,.045) 1px, transparent 1px);
     background-size: 45px 45px;
     pointer-events: none;
+    z-index: 0;
 }
 
 .glow {
@@ -44,7 +45,7 @@ body::before {
     height: 450px;
     background: #b8860b;
     filter: blur(180px);
-    opacity: .12;
+    opacity: .13;
     top: 25%;
     left: 50%;
     transform: translateX(-50%);
@@ -52,61 +53,77 @@ body::before {
 }
 
 .container {
+    position: relative;
+    z-index: 1;
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 35px 16px;
-    position: relative;
-    z-index: 1;
+    padding: 25px 14px;
+}
+
+#waiting {
+    width: 100%;
 }
 
 .top-label {
     font-size: 11px;
     letter-spacing: 4px;
     color: #b99a54;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(38px, 9vw, 76px);
+    letter-spacing: 5px;
+    color: #f7df9b;
+    text-shadow: 0 0 25px rgba(212,175,55,.3);
 }
 
 .line {
     width: 65px;
     height: 2px;
     background: #d4af37;
-    margin: 20px auto;
+    margin: 22px auto;
     box-shadow: 0 0 15px #d4af37;
 }
 
-h1 {
-    font-size: clamp(30px, 7vw, 65px);
-    letter-spacing: clamp(3px, 1vw, 7px);
+.event-name {
     color: #f7df9b;
-    text-shadow: 0 0 25px rgba(212,175,55,.25);
+    font-size: clamp(23px, 5vw, 38px);
+    letter-spacing: 4px;
+    margin-top: 25px;
 }
 
-.subtitle {
-    color: #a99a78;
-    letter-spacing: 2px;
+.band-name {
+    color: #b99a54;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 14px;
+}
+
+.event-date {
+    margin-top: 17px;
     font-size: 12px;
-    line-height: 1.7;
-    margin-top: 15px;
+    letter-spacing: 3px;
+    color: #d4af37;
 }
 
 .countdown {
     display: flex;
     justify-content: center;
     gap: clamp(5px, 2vw, 14px);
-    width: min(100%, 382px);
-    margin: 40px auto 0;
+    width: min(100%, 390px);
+    margin: 38px auto 0;
 }
 
 .time-box {
     flex: 1;
     min-width: 0;
-    max-width: 85px;
-    padding: 18px 4px;
+    max-width: 88px;
+    padding: 17px 4px;
     border: 1px solid rgba(212,175,55,.45);
     background: rgba(212,175,55,.055);
     box-shadow: 0 0 20px rgba(212,175,55,.06);
@@ -114,21 +131,21 @@ h1 {
 
 .time-box span {
     display: block;
-    font-size: clamp(21px, 6vw, 32px);
+    font-size: clamp(22px, 6vw, 34px);
     font-weight: bold;
     color: #f5d27a;
 }
 
 .time-box small {
     display: block;
-    font-size: clamp(7px, 2vw, 9px);
+    font-size: 9px;
     letter-spacing: 1px;
     color: #a99a78;
     margin-top: 8px;
 }
 
 .status {
-    margin-top: 35px;
+    margin-top: 30px;
     font-size: 10px;
     letter-spacing: 2px;
     color: #d4af37;
@@ -145,8 +162,8 @@ h1 {
     animation: pulse 1.5s infinite;
 }
 
-button {
-    margin-top: 28px;
+#soundButton {
+    margin-top: 25px;
     padding: 12px 22px;
     background: transparent;
     color: #d4af37;
@@ -156,70 +173,33 @@ button {
     cursor: pointer;
 }
 
-button:hover {
-    background: rgba(212,175,55,.12);
-}
+/* FINAL COUNTDOWN */
 
-.footer {
-    position: relative;
-    margin-top: 35px;
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #71664e;
-}
-
-#reveal {
+#finalCountdown {
     display: none;
-    width: 100%;
-    animation: reveal 2s ease forwards;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    background: #050505;
+    z-index: 5;
 }
 
-.logo {
-    display: block;
-    width: min(90vw, 900px);
-    height: auto;
-    max-height: 58vh;
-    max-height: 58svh;
-    object-fit: contain;
-    object-position: center;
-    margin: 0 auto;
-    filter: drop-shadow(0 0 35px rgba(212,175,55,.4));
-    animation: logoGlow 3s infinite alternate;
-}
-
-.reveal-title {
-    margin-top: 25px;
-    font-size: clamp(23px, 6vw, 55px);
-    letter-spacing: clamp(2px, 1vw, 6px);
-    line-height: 1.3;
+#finalNumber {
+    font-size: clamp(130px, 35vw, 320px);
+    font-weight: bold;
     color: #f7df9b;
+    text-shadow:
+        0 0 25px rgba(212,175,55,.6),
+        0 0 80px rgba(212,175,55,.3);
+    animation: numberPop .8s ease;
 }
 
-.reveal-sub {
-    margin-top: 15px;
-    color: #b99a54;
-    font-size: 11px;
-    letter-spacing: 3px;
-    line-height: 1.7;
-}
-
-#logoError {
-    display: none;
-    color: #d4af37;
-    margin-top: 20px;
-}
-
-@keyframes pulse {
-    50% {
-        opacity: .3;
-    }
-}
-
-@keyframes reveal {
+@keyframes numberPop {
     from {
         opacity: 0;
-        transform: scale(.8);
-        filter: blur(12px);
+        transform: scale(1.5);
+        filter: blur(15px);
     }
     to {
         opacity: 1;
@@ -228,54 +208,151 @@ button:hover {
     }
 }
 
-@keyframes logoGlow {
-    from {
-        filter: drop-shadow(0 0 12px rgba(212,175,55,.15));
+/* LOGO REVEAL */
+
+#reveal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    justify-content: center;
+    align-items: center;
+    background: #050505;
+}
+
+.logo {
+    display: block;
+    width: min(90vw, 900px);
+    height: auto;
+    max-height: 78vh;
+    max-height: 78svh;
+    object-fit: contain;
+    filter: drop-shadow(0 0 35px rgba(212,175,55,.5));
+    animation: logoReveal 3s cubic-bezier(.16,1,.3,1) forwards,
+               logoGlow 3s 3s infinite alternate;
+}
+
+@keyframes logoReveal {
+    0% {
+        opacity: 0;
+        transform: scale(.25);
+        filter: blur(25px);
     }
-    to {
-        filter: drop-shadow(0 0 35px rgba(212,175,55,.55));
+    65% {
+        opacity: 1;
+        transform: scale(1.08);
+        filter: blur(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
     }
 }
 
-@media (max-width: 420px) {
-
-    .container {
-        padding: 28px 12px;
+@keyframes logoGlow {
+    from {
+        filter: drop-shadow(0 0 15px rgba(212,175,55,.2));
     }
+    to {
+        filter: drop-shadow(0 0 45px rgba(212,175,55,.7));
+    }
+}
 
+/* FALLING GOLDEN RIBBONS */
+
+#ribbonLayer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 6;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#ribbonLayer.active {
+    opacity: 1;
+}
+
+.ribbon {
+    position: absolute;
+    top: -180px;
+    width: var(--width);
+    height: var(--height);
+    left: var(--left);
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        #805313,
+        #f7df9b,
+        #d4af37,
+        #fff0b0,
+        #95620d
+    );
+    box-shadow: 0 0 9px rgba(212,175,55,.35);
+    opacity: var(--opacity);
+    transform: rotate(var(--rotation));
+    animation: ribbonFall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes ribbonFall {
+    0% {
+        transform: translate3d(0, -10vh, 0)
+                   rotate(var(--rotation));
+    }
+    25% {
+        transform: translate3d(45px, 25vh, 0)
+                   rotate(180deg);
+    }
+    50% {
+        transform: translate3d(-35px, 55vh, 0)
+                   rotate(360deg);
+    }
+    75% {
+        transform: translate3d(35px, 85vh, 0)
+                   rotate(540deg);
+    }
+    100% {
+        transform: translate3d(-20px, 120vh, 0)
+                   rotate(720deg);
+    }
+}
+
+@keyframes pulse {
+    50% { opacity: .3; }
+}
+
+@media (max-width: 420px) {
     .top-label {
         font-size: 9px;
         letter-spacing: 3px;
     }
 
-    .subtitle {
-        font-size: 10px;
+    .event-name {
+        font-size: 25px;
     }
 
-    .countdown {
-        margin-top: 32px;
+    .band-name {
+        font-size: 10px;
     }
 
     .time-box {
         padding: 14px 3px;
     }
 
-    .status {
-        font-size: 9px;
+    .time-box small {
+        font-size: 7px;
     }
 
     .logo {
         width: 94vw;
-        max-height: 55svh;
+        max-height: 65svh;
     }
+}
 
-    .reveal-title {
-        margin-top: 20px;
-    }
-
-    .reveal-sub {
-        font-size: 9px;
-        letter-spacing: 2px;
+@media (prefers-reduced-motion: reduce) {
+    .ribbon {
+        animation-duration: 15s;
     }
 }
 </style>
@@ -288,17 +365,29 @@ button:hover {
 <div class="container">
 
     <div id="waiting">
-        <div class="top-label">A NEW IDENTITY IS COMING</div>
 
-        <h1>THE SECRET</h1>
+        <div class="top-label">
+            WELCOME TO THE EXPERIENCE
+        </div>
+
+        <h1>AVENZ'26</h1>
 
         <div class="line"></div>
 
-        <div class="subtitle">
-            SOMETHING EXTRAORDINARY IS ON ITS WAY
+        <div class="event-name">
+            AVENZ'26
+        </div>
+
+        <div class="band-name">
+            LIVE PERFORMANCE BY THRILO BANDA
+        </div>
+
+        <div class="event-date">
+            21 DECEMBER 2026
         </div>
 
         <div class="countdown">
+
             <div class="time-box">
                 <span id="days">00</span>
                 <small>DAYS</small>
@@ -318,6 +407,7 @@ button:hover {
                 <span id="seconds">00</span>
                 <small>SECONDS</small>
             </div>
+
         </div>
 
         <div class="status">
@@ -328,49 +418,47 @@ button:hover {
         <button id="soundButton" onclick="enableSound()">
             ENABLE SOUND
         </button>
-    </div>
 
-    <div id="reveal">
-        <div class="top-label">THE WAIT IS OVER</div>
-
-        <div class="line"></div>
-
-        <img
-            src="logo%2026.png"
-            alt="Official Logo"
-            class="logo"
-            onerror="this.style.display='none'; document.getElementById('logoError').style.display='block';"
-        >
-
-        <div id="logoError">
-            Logo image could not be loaded.
-        </div>
-
-        <h2 class="reveal-title">THE FUTURE STARTS NOW</h2>
-
-        <div class="reveal-sub">
-            A NEW CHAPTER BEGINS
-        </div>
-    </div>
-
-    <div class="footer">
-        Welcom to AVENZ'26 !!!.
     </div>
 
 </div>
 
+<!-- FINAL 10 SECOND COUNTDOWN -->
+
+<div id="finalCountdown">
+    <div id="finalNumber">10</div>
+</div>
+
+<!-- LOGO REVEAL -->
+
+<div id="reveal">
+    <img
+        src="logo%202026.png"
+        alt="Official Logo"
+        class="logo"
+        onerror="this.style.display='none';"
+    >
+</div>
+
+<!-- CONTINUOUS GOLDEN RIBBONS -->
+
+<div id="ribbonLayer"></div>
+
 <script>
-const launchDate = new Date("2026-11-29T09:00:00+05:30");
+
+/* TODAY 9:30 AM - SRI LANKA TIME */
+
+const launchDate = new Date("2026-11-29T09:30:00+05:30");
 
 let soundEnabled = false;
 let hasRevealed = false;
+let finalStarted = false;
 
 function enableSound() {
     soundEnabled = true;
 
     const button = document.getElementById("soundButton");
     button.innerText = "SOUND ENABLED";
-    button.style.borderColor = "#d4af37";
 }
 
 function playRevealSound() {
@@ -389,26 +477,17 @@ function playRevealSound() {
             oscillator.type = "sine";
             oscillator.frequency.value = frequency;
 
-            gain.gain.setValueAtTime(
-                0.0001,
-                audio.currentTime + index * 0.25
-            );
+            const start = audio.currentTime + index * 0.25;
 
-            gain.gain.exponentialRampToValueAtTime(
-                0.15,
-                audio.currentTime + index * 0.25 + 0.05
-            );
-
-            gain.gain.exponentialRampToValueAtTime(
-                0.0001,
-                audio.currentTime + index * 0.25 + 0.7
-            );
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(0.15, start + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.7);
 
             oscillator.connect(gain);
             gain.connect(audio.destination);
 
-            oscillator.start(audio.currentTime + index * 0.25);
-            oscillator.stop(audio.currentTime + index * 0.25 + 0.75);
+            oscillator.start(start);
+            oscillator.stop(start + 0.75);
         });
 
     } catch (error) {
@@ -416,41 +495,148 @@ function playRevealSound() {
     }
 }
 
+/* CREATE CONTINUOUS RIBBONS */
+
+function createRibbons() {
+
+    const layer = document.getElementById("ribbonLayer");
+
+    for (let i = 0; i < 32; i++) {
+
+        const ribbon = document.createElement("div");
+
+        ribbon.className = "ribbon";
+
+        ribbon.style.setProperty(
+            "--left", Math.random() * 100 + "%"
+        );
+
+        ribbon.style.setProperty(
+            "--width", (5 + Math.random() * 10) + "px"
+        );
+
+        ribbon.style.setProperty(
+            "--height", (65 + Math.random() * 100) + "px"
+        );
+
+        ribbon.style.setProperty(
+            "--duration", (5 + Math.random() * 7) + "s"
+        );
+
+        ribbon.style.setProperty(
+            "--delay", -(Math.random() * 12) + "s"
+        );
+
+        ribbon.style.setProperty(
+            "--rotation", (Math.random() * 360) + "deg"
+        );
+
+        ribbon.style.setProperty(
+            "--opacity", (0.5 + Math.random() * 0.5)
+        );
+
+        layer.appendChild(ribbon);
+    }
+}
+
+function showFinalCountdown() {
+
+    if (finalStarted) return;
+
+    finalStarted = true;
+
+    document.getElementById("waiting").style.display = "none";
+
+    const finalScreen =
+        document.getElementById("finalCountdown");
+
+    finalScreen.style.display = "flex";
+
+    let number = 10;
+
+    document.getElementById("finalNumber").innerText = number;
+
+    const timer = setInterval(() => {
+
+        number--;
+
+        if (number < 0) {
+            clearInterval(timer);
+            revealLogo();
+            return;
+        }
+
+        const numberElement =
+            document.getElementById("finalNumber");
+
+        numberElement.innerText = number;
+
+        numberElement.style.animation = "none";
+        void numberElement.offsetWidth;
+        numberElement.style.animation = "numberPop .8s ease";
+
+    }, 1000);
+}
+
 function revealLogo() {
+
     if (hasRevealed) return;
 
     hasRevealed = true;
 
-    document.getElementById("waiting").style.display = "none";
-    document.getElementById("reveal").style.display = "block";
+    document.getElementById("finalCountdown").style.display = "none";
+
+    const reveal = document.getElementById("reveal");
+
+    reveal.style.display = "flex";
+
+    document.getElementById("ribbonLayer").classList.add("active");
 
     playRevealSound();
 }
 
 function updateCountdown() {
+
+    if (finalStarted || hasRevealed) return;
+
     const now = Date.now();
     const distance = launchDate.getTime() - now;
 
-    if (distance <= 0) {
-        revealLogo();
+    if (distance <= 10000) {
+
+        if (distance > 0) {
+            showFinalCountdown();
+        } else {
+            revealLogo();
+        }
+
         return;
     }
 
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
     document.getElementById("days").innerText =
-        String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, "0");
+        String(days).padStart(2, "0");
 
     document.getElementById("hours").innerText =
-        String(Math.floor((distance / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+        String(hours).padStart(2, "0");
 
     document.getElementById("minutes").innerText =
-        String(Math.floor((distance / (1000 * 60)) % 60)).padStart(2, "0");
+        String(minutes).padStart(2, "0");
 
     document.getElementById("seconds").innerText =
-        String(Math.floor((distance / 1000) % 60)).padStart(2, "0");
+        String(seconds).padStart(2, "0");
 }
 
+createRibbons();
+
 updateCountdown();
-setInterval(updateCountdown, 250);
+
+setInterval(updateCountdown, 100);
+
 </script>
 
 </body>
